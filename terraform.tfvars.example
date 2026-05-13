@@ -1,6 +1,6 @@
 prefix     = "appint-demo"
 region     = "ng-abuja-1"
-network_id = "REPLACE_WITH_YOUR_NETWORK_ID"
+# network_name = "default"
 
 # Message Queue
 queue_enabled = true

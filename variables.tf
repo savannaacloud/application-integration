@@ -10,9 +10,10 @@ variable "region" {
   default     = "ng-abuja-1"
 }
 
-variable "network_id" {
-  description = "Existing private network ID. Queue + streaming brokers attach here."
+variable "network_name" {
+  description = "Name of an existing network (defaults to 'default')."
   type        = string
+  default     = "default"
 }
 
 # ── Message Queue ──────────────────────────────────────────────────────────

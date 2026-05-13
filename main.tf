@@ -1,3 +1,5 @@
+data "sws_network" "default" { name = var.network_name }
+
 locals {
   prefix = var.prefix
 }
@@ -13,7 +15,7 @@ resource "sws_queue" "events" {
   name = "${local.prefix}-events"
   config = jsonencode({
     flavor_id  = var.queue_flavor
-    network_id = var.network_id
+    network_id = data.sws_network.default.id
     engine     = "rabbitmq"
     version    = "3.13"
   })
@@ -47,7 +49,7 @@ resource "sws_kafka" "stream" {
     flavor_id     = "m1.medium"
     broker_count  = var.streaming_broker_count
     storage_gb    = var.streaming_storage_gb
-    network_id    = var.network_id
+    network_id    = data.sws_network.default.id
     kafka_version = var.streaming_version
   })
 }
