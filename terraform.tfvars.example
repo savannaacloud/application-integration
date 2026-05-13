@@ -1,0 +1,38 @@
+prefix     = "appint-demo"
+region     = "ng-abuja-1"
+network_id = "REPLACE_WITH_YOUR_NETWORK_ID"
+
+# Message Queue
+queue_enabled = true
+queue_flavor  = "m1.small"
+
+# Notifications — replace defaults with your real email/slack
+notification_channels = {
+  "ops-email" = {
+    type     = "email"
+    target   = "ops@example.com"
+    severity = "warn"
+  }
+  "ops-slack" = {
+    type     = "slack"
+    target   = "https://hooks.slack.com/services/T00000000/B00000000/XXXX"
+    severity = "info"
+  }
+}
+
+# Streaming (Kafka)
+streaming_enabled      = true
+streaming_broker_count = 3
+streaming_storage_gb   = 50
+streaming_version      = "3.7"
+
+# Container Registry
+registry_name = "appint-demo"
+
+# CI/CD Pipelines — empty by default, declare what you need
+pipelines = {
+  # "myapp" = {
+  #   git_url    = "https://github.com/myorg/myapp.git"
+  #   git_branch = "main"
+  # }
+}
