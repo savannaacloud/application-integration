@@ -3,9 +3,9 @@ output "queue_id" {
   description = "Message queue id. null when queue_enabled = false."
 }
 
-output "queue_endpoint" {
-  description = "AMQP endpoint your producers/consumers connect to."
-  value       = try(sws_queue.events[0].ip, null)
+output "queue_endpoint_console_url" {
+  description = "Open the queue in the console to see its AMQP endpoint + credentials. The provider's sws_queue is an envelope shape; the broker URL is rendered server-side."
+  value       = try("https://savannaa.com/messaging/queues/${sws_queue.events[0].id}", null)
 }
 
 output "notification_channel_ids" {
@@ -17,9 +17,9 @@ output "streaming_id" {
   description = "Streaming (Kafka) cluster id. null when streaming_enabled = false."
 }
 
-output "streaming_bootstrap_servers" {
-  description = "Comma-separated broker host:port list — use as bootstrap.servers in your client config."
-  value       = try(sws_kafka.stream[0].bootstrap_servers, null)
+output "streaming_console_url" {
+  description = "Open the Kafka cluster in the console to copy bootstrap.servers + SASL credentials. Or call GET /api/messaging/kafka/<id> for the JSON."
+  value       = try("https://savannaa.com/messaging/streaming/${sws_kafka.stream[0].id}", null)
 }
 
 output "registry_id" {
@@ -35,8 +35,7 @@ output "pipeline_ids" {
   value = { for k, v in sws_pipeline.ci : k => v.id }
 }
 
-output "pipeline_webhook_urls" {
-  description = "Per-pipeline build-trigger webhook URLs. Wire into your git provider's webhook config."
-  value       = { for k, v in sws_pipeline.ci : k => try(v.webhook_url, null) }
-  sensitive   = true
+output "pipeline_console_urls" {
+  description = "Per-pipeline console URLs. Open each one to copy its build-trigger webhook URL (rendered server-side; not exposed via terraform state for security)."
+  value       = { for k, v in sws_pipeline.ci : k => "https://savannaa.com/devtools/pipelines/${v.id}" }
 }
